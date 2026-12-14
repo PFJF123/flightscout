@@ -54,7 +54,7 @@ def search_flights(
         opts = _opts(
             return_date=return_date, cabin=cabin, stops=stops, airlines=airlines
         )
-        return flightscout.search(origin, dest, date, **opts).to_dict(limit=limit)
+        return flightscout.search(origin, dest, date, limit=limit, **opts).to_dict(limit=limit)
     except flightscout.FliError as e:
         return {"error": str(e)}
 
